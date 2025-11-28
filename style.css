@@ -1,0 +1,158 @@
+body {
+    margin: 0;
+    background: #050505;
+    font-family: 'Orbitron', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Fade-in Animation */
+.container {
+    text-align: center;
+    animation: fadeIn 1.2s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Title */
+.title {
+    font-size: 3.3rem;
+    color: #00eaff;
+    text-shadow: 0 0 20px #00eaff;
+    margin-bottom: 5px;
+    animation: glowPulse 2s infinite ease-in-out;
+}
+
+.title span {
+    color: #ff00d4;
+    text-shadow: 0 0 20px #ff00d4;
+}
+
+@keyframes glowPulse {
+    0%, 100% { text-shadow: 0 0 15px #00eaff; }
+    50% { text-shadow: 0 0 25px #00eaff; }
+}
+
+/* Difficulty Dropdown */
+.difficulty {
+    margin-bottom: 15px;
+    padding: 8px 15px;
+    border-radius: 8px;
+    background: #111;
+    border: none;
+    font-size: 1rem;
+    color: #00eaff;
+    box-shadow: 0 0 8px #00eaff;
+    transition: 0.3s;
+}
+
+.difficulty:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 12px #00eaff;
+}
+
+/* Scoreboard */
+.scoreboard {
+    color: #fff;
+    margin-bottom: 15px;
+    font-size: 1.15rem;
+    text-shadow: 0 0 10px #fff;
+    animation: scoreboardGlow 2s infinite ease-in-out;
+}
+
+@keyframes scoreboardGlow {
+    0%, 100% { text-shadow: 0 0 8px #00eaff; }
+    50% { text-shadow: 0 0 16px #ff00ea; }
+}
+
+/* Game Grid */
+#game {
+    width: 330px;
+    height: 330px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.2rem;
+    color: #fff;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.25s;
+    position: relative;
+    overflow: hidden;
+}
+
+.cell:hover {
+    background: rgba(0, 226, 255, 0.15);
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #00eaff;
+}
+
+/* Drop Animation */
+.cell.animateDrop {
+    animation: dropIn 0.25s ease-out;
+}
+
+@keyframes dropIn {
+    0% { transform: scale(0.2); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Winning Cells */
+.win {
+    animation: winGlow 1s infinite alternate;
+    background: rgba(0, 255, 0, 0.25) !important;
+}
+
+@keyframes winGlow {
+    0% { box-shadow: 0 0 18px #00ff00; }
+    100% { box-shadow: 0 0 40px #00ff00; }
+}
+
+/* Status Text */
+.status {
+    margin-top: 15px;
+    font-size: 1.5rem;
+    color: #00eaff;
+    text-shadow: 0 0 10px #00eaff;
+    animation: fadePulse 1.8s infinite;
+}
+
+@keyframes fadePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* Reset Button */
+#reset {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: none;
+    background: #ff00d4;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 0 12px #ff00d4;
+    transition: 0.25s;
+}
+
+#reset:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 20px #ff00d4;
+}
